@@ -9,8 +9,8 @@ from drfapp.views import (
 )
 
 urlpatterns = [
-    path("list/", WattchListAPIView.as_view(), name="movie_list"),
-    path("list/id=<int:pk>", WatchListByidAPIView.as_view(), name="movie_list_byid"),
+    path("list/", WattchListAPIView.as_view(), name="movie-list"),
+    path("list/id=<int:pk>", WatchListByidAPIView.as_view(), name="movie-details"),
     # StreamPlatform
     path("stream/", StreamPlatformAPIView.as_view(), name="stream"),
     path(

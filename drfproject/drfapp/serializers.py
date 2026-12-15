@@ -12,7 +12,20 @@ class WatchListSerializer(serializers.ModelSerializer):
 
 class StreamPlatformSerializer(serializers.ModelSerializer):
 
-    watchlist = WatchListSerializer(many=True, read_only=True)
+    #  This is Retur An a Entire Data
+    # watchlist = WatchListSerializer(many=True, read_only=True)
+
+    # If You Want Only String Related Data You Need
+    # watchlist = serializers.StringRelatedField(many=True)
+
+    # If You Want Only String Related Data You Need
+    # watchlist = serializers.PrimaryKeyRelatedField(many=True, read_only=True)
+
+    watchlist = serializers.HyperlinkedRelatedField(
+        many=True,
+        read_only=True,
+        view_name="movie-details",
+    )
 
     class Meta:
         model = StreamPlatform
