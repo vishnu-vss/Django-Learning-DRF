@@ -6,4 +6,3 @@ class MovieSerializer(serializers.Serializer):
     name = serializers.CharField()
     desc = serializers.CharField()
     isActive = serializers.BooleanField()
-    
