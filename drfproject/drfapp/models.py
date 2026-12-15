@@ -13,6 +13,9 @@ class StreamPlatform(models.Model):
 class WatchList(models.Model):
     title = models.CharField(max_length=50)
     storyLine = models.CharField(max_length=100)
+    platform = models.ForeignKey(
+        StreamPlatform, on_delete=models.CASCADE, related_name="watchlist"
+    )
     active = models.BooleanField(default=True)
     created = models.DateTimeField(auto_now_add=True)
 
