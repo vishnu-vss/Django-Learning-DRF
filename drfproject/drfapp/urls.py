@@ -14,6 +14,8 @@ urlpatterns = [
     # StreamPlatform
     path("stream/", StreamPlatformAPIView.as_view(), name="stream"),
     path(
-        "stream/id=<int:pk>", StreamPlatformListAPIView.as_view(), name="stream_by_id"
+        "stream/id=<int:pk>",
+        StreamPlatformListAPIView.as_view(),
+        name="streamplatform-detail",
     ),
 ]
