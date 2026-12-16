@@ -1,38 +1,36 @@
-from django.urls import path
-
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
 
 from drfapp.views import (
+    ReviewAPIView,
+    ReviewCreateAPIView,
+    ReviewListAPIView,
+    StreamPlatformAPIView,
     StreamPlatformListAPIView,
+    StreamPlatformViewSet,
     WatchListByidAPIView,
     WattchListAPIView,
-    StreamPlatformAPIView,
-    ReviewAPIView,
-    ReviewListAPIView,
-    ReviewCreateAPIView,
 )
+
+router = DefaultRouter()
+router.register("stream", StreamPlatformViewSet, basename="streamplatform")
 
 urlpatterns = [
     path("list/", WattchListAPIView.as_view(), name="movie-list"),
-    path("list/id=<int:pk>", WatchListByidAPIView.as_view(), name="movie-details"),
-    # StreamPlatform
-    path("stream/", StreamPlatformAPIView.as_view(), name="stream"),
+    path("list/<int:pk>/", WatchListByidAPIView.as_view(), name="movie-details"),
+    path("", include(router.urls)),
     path(
-        "stream/id=<int:pk>",
-        StreamPlatformListAPIView.as_view(),
-        name="streamplatform-detail",
-    ),
-    path(
-        "stream/id=<int:pk>/review-create/",
+        "stream/<int:pk>/review-create/",
         ReviewCreateAPIView.as_view(),
         name="review-create",
     ),
     path(
-        "stream/id=<int:pk>/review/",
+        "stream/<int:pk>/review/",
         ReviewAPIView.as_view(),
         name="review-list",
     ),
     path(
-        "stream/review/id=<int:pk>",
+        "stream/review/<int:pk>/",
         ReviewListAPIView.as_view(),
         name="review-detail",
     ),

@@ -2,12 +2,45 @@ from rest_framework import status
 from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
+from rest_framework import viewsets
 from drfapp.models import Review, StreamPlatform, WatchList
 from .serializers import ReviewSerializer, StreamPlatformSerializer, WatchListSerializer
 
 
-# Using Serializers - Class Based View
+from django.shortcuts import get_object_or_404
+from rest_framework import status, viewsets
+from rest_framework.response import Response
+
+
+class StreamPlatformViewSet(viewsets.ViewSet):
+    """
+    A simple ViewSet for listing or retrieving streaming platforms.
+    """
+
+    def list(self, request):
+        queryset = StreamPlatform.objects.all()
+        serializer = StreamPlatformSerializer(
+            queryset, many=True, context={"request": request}
+        )
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def retrieve(self, request, pk=None):
+        queryset = StreamPlatform.objects.all()
+        platform = get_object_or_404(queryset, pk=pk)
+        serializer = StreamPlatformSerializer(platform, context={"request": request})
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def create(self, request):
+        serializer = StreamPlatformSerializer(
+            data=request.data, context={"request": request}
+        )
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        else:
+            return Response(serializer.errors)
+
+
 class WattchListAPIView(APIView):
     def get(self, request):
         movies = WatchList.objects.all()
