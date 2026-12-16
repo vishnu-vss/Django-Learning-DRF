@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.validators import MinValueValidator, MaxValueValidator
 
 
 class StreamPlatform(models.Model):
@@ -21,3 +22,24 @@ class WatchList(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Review(models.Model):
+    ratinng = models.PositiveBigIntegerField(
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(5),
+        ]
+    )
+    active = models.BooleanField(default=True)
+    watchlist = models.ForeignKey(
+        WatchList,
+        on_delete=models.CASCADE,
+        related_name="reviews",
+    )
+    desc = models.CharField(max_length=200, null=True)
+    createat = models.DateTimeField(auto_now_add=True)
+    updateAt = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return str(self.ratinng) + " - " + self.watchlist.title

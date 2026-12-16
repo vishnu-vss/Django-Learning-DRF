@@ -6,6 +6,8 @@ from drfapp.views import (
     WatchListByidAPIView,
     WattchListAPIView,
     StreamPlatformAPIView,
+    ReviewAPIView,
+    ReviewListAPIView,
 )
 
 urlpatterns = [
@@ -17,5 +19,9 @@ urlpatterns = [
         "stream/id=<int:pk>",
         StreamPlatformListAPIView.as_view(),
         name="streamplatform-detail",
+    ),
+    path("stream/id=<int:pk>/reviews/", ReviewAPIView.as_view(), name="review-list"),
+    path(
+        "stream/reviews/id=<int:pk>", ReviewListAPIView.as_view(), name="review-detail"
     ),
 ]
