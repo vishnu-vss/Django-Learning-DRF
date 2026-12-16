@@ -8,6 +8,7 @@ from drfapp.views import (
     StreamPlatformAPIView,
     ReviewAPIView,
     ReviewListAPIView,
+    ReviewCreateAPIView,
 )
 
 urlpatterns = [
@@ -20,8 +21,19 @@ urlpatterns = [
         StreamPlatformListAPIView.as_view(),
         name="streamplatform-detail",
     ),
-    path("stream/id=<int:pk>/reviews/", ReviewAPIView.as_view(), name="review-list"),
     path(
-        "stream/reviews/id=<int:pk>", ReviewListAPIView.as_view(), name="review-detail"
+        "stream/id=<int:pk>/review-create/",
+        ReviewCreateAPIView.as_view(),
+        name="review-create",
+    ),
+    path(
+        "stream/id=<int:pk>/review/",
+        ReviewAPIView.as_view(),
+        name="review-list",
+    ),
+    path(
+        "stream/review/id=<int:pk>",
+        ReviewListAPIView.as_view(),
+        name="review-detail",
     ),
 ]
