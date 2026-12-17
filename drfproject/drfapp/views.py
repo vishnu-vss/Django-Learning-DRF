@@ -5,6 +5,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework import viewsets
 from drfapp.models import Review, StreamPlatform, WatchList
+from drfapp.permissions import AdminOrReadOnly, ReviewUserOrReadOnly
 from .serializers import ReviewSerializer, StreamPlatformSerializer, WatchListSerializer
 from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
 
@@ -105,7 +106,7 @@ class ReviewAPIView(generics.ListAPIView):
     serializer_class = ReviewSerializer
 
     # Object Level Permisions
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AdminOrReadOnly]
 
     def get_queryset(self):
         pk = self.kwargs["pk"]
@@ -117,9 +118,7 @@ class ReviewListAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Review.objects.all()
     serializer_class = ReviewSerializer
 
-    # Object Level Permisions
-    permission_classes = [IsAuthenticatedOrReadOnly]
-    # permission_classes = [IsAuthenticated]
+    permission_classes = [ReviewUserOrReadOnly]
 
 
 class ReviewCreateAPIView(generics.CreateAPIView):
