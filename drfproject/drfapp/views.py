@@ -1,5 +1,6 @@
 from rest_framework import status
 from rest_framework import generics
+from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework import viewsets
@@ -16,12 +17,6 @@ from rest_framework.response import Response
 class StreamPlatformViewSet(viewsets.ModelViewSet):
     queryset = StreamPlatform.objects.all()
     serializer_class = StreamPlatformSerializer
-
-
-# ReadOnlyModelViewSet
-# class StreamPlatformViewSet(viewsets.ReadOnlyModelViewSet):
-#     queryset = StreamPlatform.objects.all()
-#     serializer_class = StreamPlatformSerializer
 
 
 class WattchListAPIView(APIView):
@@ -101,7 +96,7 @@ class StreamPlatformListAPIView(APIView):
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     def delete(self, request, pk):
-        platform = StreamPlatform.objects.get(pk=pk, context={"request": request})
+        platform = StreamPlatform.objects.get(pk=pk)
         platform.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -118,10 +113,26 @@ class ReviewAPIView(generics.ListAPIView):
 class ReviewCreateAPIView(generics.CreateAPIView):
     serializer_class = ReviewSerializer
 
+    def get_queryset(self):
+        return Review.objects.all()
+
     def perform_create(self, serializer):
-        pk = self.kwargs.get["pk"]
+        pk = self.kwargs.get("pk")
         watchlist = WatchList.objects.get(pk=pk)
-        serializer.save(watchlist=watchlist)
+
+        review_user = self.request.user
+        review_queryset = Review.objects.filter(
+            watchlist=watchlist,
+            review_user=review_user,
+        )
+
+        if review_queryset.exists():
+            raise ValidationError("You have already reviewed this watchlist item.")
+
+        serializer.save(
+            watchlist=watchlist,
+            review_user=review_user,
+        )
 
 
 class ReviewListAPIView(generics.RetrieveUpdateDestroyAPIView):
