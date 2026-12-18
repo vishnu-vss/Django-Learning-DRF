@@ -8,7 +8,7 @@ class AdminOrReadOnly(permissions.IsAdminUser):
         # admin_permission = super().has_permission(request, view)
 
         # Also This
-        # admin_permission = bool(request.user and request.user.is_staff)
+        # admin_permission = bool(request.user_app and request.user_app.is_staff)
 
         # return request.method == "GET" or admin_permission
 
