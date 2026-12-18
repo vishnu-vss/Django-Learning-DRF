@@ -1,16 +1,12 @@
-from rest_framework import status
 from rest_framework import generics
-from rest_framework.exceptions import NotFound, ValidationError
+from rest_framework import status, viewsets
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework import viewsets
+
 from drfapp.models import Review, StreamPlatform, WatchList
 from drfapp.permissions import AdminOrReadOnly, ReviewUserOrReadOnly
 from .serializers import ReviewSerializer, StreamPlatformSerializer, WatchListSerializer
-from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
-
-from rest_framework import status, viewsets
-from rest_framework.response import Response
 
 
 # ModelViewSet
@@ -105,7 +101,7 @@ class ReviewAPIView(generics.ListAPIView):
     queryset = Review.objects.all()
     serializer_class = ReviewSerializer
 
-    # Object Level Permisions
+    # Object Level Permissions
     permission_classes = [AdminOrReadOnly]
 
     def get_queryset(self):
@@ -140,6 +136,15 @@ class ReviewCreateAPIView(generics.CreateAPIView):
         if review_queryset.exists():
             raise ValidationError("You have already reviewed this watchlist item.")
 
+        if watchlist.number_of_ratings == 0:
+            watchlist.average_rating = serializer.validated_data["rating"]
+        else:
+            watchlist.average_rating = (
+                watchlist.average_rating + serializer.validated_data["rating"] / 2
+            )
+
+        watchlist.number_of_ratings = watchlist.number_of_ratings + 1
+        watchlist.save()
         serializer.save(
             watchlist=watchlist,
             review_user=review_user,
