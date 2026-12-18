@@ -1,11 +1,12 @@
 from rest_framework import generics
 from rest_framework import status, viewsets
 from rest_framework.exceptions import ValidationError
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from drfapp.models import Review, StreamPlatform, WatchList
-from drfapp.permissions import AdminOrReadOnly, ReviewUserOrReadOnly
+from drfapp.permissions import  ReviewUserOrReadOnly
 from .serializers import ReviewSerializer, StreamPlatformSerializer, WatchListSerializer
 
 
@@ -102,7 +103,7 @@ class ReviewAPIView(generics.ListAPIView):
     serializer_class = ReviewSerializer
 
     # Object Level Permissions
-    permission_classes = [AdminOrReadOnly]
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         pk = self.kwargs["pk"]
